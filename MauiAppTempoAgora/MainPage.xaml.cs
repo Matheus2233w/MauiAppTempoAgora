@@ -32,7 +32,10 @@ namespace MauiAppTempoAgora
                             $"Nascer do sol {t.sunrise} \n" +
                             $"Por do Sol {t.sunset} \n" +
                             $"Temp Max {t.temp_max} \n" +
-                            $"Tem Min {t.temp_min} \n";
+                            $"Temp Min {t.temp_min} \n" +
+                            $"Visibilidade {t.visibility} \n" +
+                            $"Descrição {t.description} \n" +
+                            $"Velocidade {t.speed} \n";
 
                         lbl_res.Text = dados_previsao;
                     }
@@ -46,7 +49,7 @@ namespace MauiAppTempoAgora
                 }
                 else
                 {
-                    lbl_res.Text = "preencha a cidade";
+                    lbl_res.Text = "cidade não encontrada";
                 }
 
 
