@@ -78,14 +78,11 @@ namespace MauiAppTempoAgora.Services
                 {
                     string conteudo = await response.Content.ReadAsStringAsync();
                 }
-                else
-                {
-                    await TratarErroPorStatusCode(response.StatusCode);
-                }
             }
+
             catch (HttpRequestException)
             {
-                await Application.Current.MainPage.DisplayAlertAsync("Erro de Rede","Não foi possível alcançar o servidor. Tente novamente mais tarde.","OK");
+                await Application.Current.MainPage.DisplayAlertAsync("Erro de Rede", "Não foi possível alcançar o servidor. Tente novamente mais tarde.", "OK");
             }
             catch (Exception ex)
             {
@@ -93,40 +90,6 @@ namespace MauiAppTempoAgora.Services
             }
         }
 
-        private async Task TratarErroPorStatusCode(HttpStatusCode statusCode)
-        {
-            string mensagem = statusCode switch
-            {
-                HttpStatusCode.NotFound => "O recurso solicitado não foi encontrado (404).",
-                HttpStatusCode.Unauthorized => "Você não tem autorização para acessar este recurso (401).",
-                HttpStatusCode.InternalServerError => "O servidor está passando por instabilidades (500).",
-                _ => $"Ocorreu um erro inesperado. Código: {(int)statusCode}"
-            };
-
-            await Application.Current.MainPage.DisplayAlertAsync("Erro na Requisição", mensagem, "OK");
-        }
       
-            public DataService()
-        {
-            
-
-            Connectivity.Current.ConnectivityChanged += OnConnectivityChanged;
-        }
-
-        private async void OnConnectivityChanged(object sender, ConnectivityChangedEventArgs e)
-        {
-            if (e.NetworkAccess != NetworkAccess.Internet)
-            {
-                MainThread.BeginInvokeOnMainThread(async () =>
-                {
-                    await DisplayAlertAsync("Atenção", "Sua conexão com a internet caiu!", "OK");
-                });
-            }
-        }
-
-        private async Task DisplayAlertAsync(string v1, string v2, string v3)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
