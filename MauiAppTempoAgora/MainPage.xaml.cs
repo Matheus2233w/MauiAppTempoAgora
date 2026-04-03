@@ -1,4 +1,7 @@
-﻿namespace MauiAppTempoAgora
+﻿using MauiAppTempoAgora.Models;
+using MauiAppTempoAgora.Services;
+
+namespace MauiAppTempoAgora
 {
     public partial class MainPage : ContentPage
     {
@@ -9,16 +12,51 @@
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+
+     
+        private async void Button_Clicked(object sender, EventArgs e)
         {
-            count++;
+            try
+            {
+                if(string.IsNullOrEmpty(txt_cidade.Text))
+                {
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+                    Tempo? t = await DataService.GetPrevisao(txt_cidade.Text);
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+                    if (t != null) 
+                    {
+                        string dados_previsao = "";
+
+                        dados_previsao = $"Latitude: {t.lat} \n" +
+                            $"Longitude {t.lat} \n" +
+                            $"Nascer do sol {t.sunrise} \n" +
+                            $"Por do Sol {t.sunset} \n" +
+                            $"Temp Max {t.temp_max} \n" +
+                            $"Tem Min {t.temp_min} \n";
+
+                        lbl_res.Text = dados_previsao;
+                    }
+                    else 
+                    {
+                        lbl_res.Text = "Sem dados de previsão";
+                    }
+
+
+
+                }
+                else
+                {
+                    lbl_res.Text = "preencha a cidade";
+                }
+
+
+
+
+            }catch(Exception ex)
+            {
+                await DisplayAlertAsync("Ops", ex.Message, "Ok");
+              
+            }
         }
     }
 }
